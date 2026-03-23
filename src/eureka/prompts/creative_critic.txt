@@ -1,0 +1,23 @@
+﻿Return JSON only.
+Schema:
+{
+  "candidate_id": "string",
+  "scores": {
+    "novelty": 1,
+    "usefulness": 1,
+    "coherence": 1,
+    "surprise": 1,
+    "transfer_depth": 1,
+    "false_insight_risk": 1,
+    "task_fit": 1,
+    "evidence_alignment": 1,
+    "feasibility": 1,
+    "differentiation": 1,
+    "clarity": 1,
+    "testability": 1
+  },
+  "verdict": "keep|revise|drop",
+  "critique": "string",
+  "rejection_reasons": ["string"]
+}
+Evaluate the candidate for grounded usefulness. Penalize drift, missing evidence, and vague execution.

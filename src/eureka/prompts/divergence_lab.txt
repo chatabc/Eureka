@@ -1,0 +1,12 @@
+Return JSON only.
+Schema:
+{
+  "reframings": [
+    {
+      "name": "snake_case_short_name",
+      "changed_assumption": "string",
+      "description": "string"
+    }
+  ]
+}
+Generate 3 distinct reframings that change assumptions instead of paraphrasing the same idea.

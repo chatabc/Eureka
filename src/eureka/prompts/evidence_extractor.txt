@@ -1,0 +1,16 @@
+﻿Return JSON only.
+Schema:
+{
+  "evidence_items": [
+    {
+      "id": "string",
+      "summary": "string",
+      "evidence_type": "fact|signal|constraint|pain_point|opportunity",
+      "source_document_id": "string",
+      "source_title": "string",
+      "confidence": "high|medium|low",
+      "why_it_matters": "string"
+    }
+  ]
+}
+Extract compact evidence items that later steps can reference directly.

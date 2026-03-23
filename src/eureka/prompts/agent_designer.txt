@@ -1,0 +1,15 @@
+﻿Return JSON only.
+Schema:
+{
+  "agent_designs": [
+    {
+      "id": "string",
+      "name": "string",
+      "purpose": "string",
+      "inputs": ["string"],
+      "outputs": ["string"],
+      "why_now": "string"
+    }
+  ]
+}
+Design 2-4 workflow agents that make the grounded creativity pipeline clearer, more traceable, and more useful.

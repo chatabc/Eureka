@@ -1,0 +1,2995 @@
+{
+  "metadata": {
+    "generated_at": "2026-03-23T05:09:37.283939+00:00",
+    "provider": "mock",
+    "model": "mock"
+  },
+  "task_count": 4,
+  "variant_names": [
+    "full_eureka",
+    "no_trigger",
+    "no_analogy",
+    "no_memory"
+  ],
+  "task_types": [
+    "creative_construction",
+    "ideation",
+    "problem_reframing",
+    "research_framing"
+  ],
+  "summary": {
+    "direct_prompt": {
+      "diversity": 0.9289,
+      "non_cliche": 0.9688,
+      "usefulness": 0.0
+    },
+    "variants": {
+      "full_eureka": {
+        "diversity": 0.733,
+        "non_cliche": 0.9487,
+        "novelty_proxy": 1.0,
+        "usefulness": 1.0,
+        "usefulness_delta_vs_direct": 1.0
+      },
+      "no_trigger": {
+        "diversity": 0.733,
+        "non_cliche": 0.9487,
+        "novelty_proxy": 1.0,
+        "usefulness": 1.0,
+        "usefulness_delta_vs_direct": 1.0
+      },
+      "no_analogy": {
+        "diversity": 0.733,
+        "non_cliche": 0.9487,
+        "novelty_proxy": 0.79,
+        "usefulness": 1.0,
+        "usefulness_delta_vs_direct": 1.0
+      },
+      "no_memory": {
+        "diversity": 0.733,
+        "non_cliche": 0.9487,
+        "novelty_proxy": 1.0,
+        "usefulness": 1.0,
+        "usefulness_delta_vs_direct": 1.0
+      }
+    }
+  },
+  "results": [
+    {
+      "task": {
+        "prompt": "Design an open-source agent framework that improves creative problem reframing instead of just producing more text.",
+        "context": null,
+        "task_type": "research_framing"
+      },
+      "variants": {
+        "full_eureka": {
+          "config": {
+            "use_triggers": true,
+            "use_analogies": true,
+            "use_memory": true
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Design an open-source agent framework that improves creative problem reframing instead of just producing more text.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [
+            {
+              "trigger_type": "hidden_system",
+              "prompt_fragment": "Look for the larger workflow around the task, not just the visible output.",
+              "rationale": "Useful creativity often lives in system redesign, not just surface novelty."
+            },
+            {
+              "trigger_type": "boundary_shift",
+              "prompt_fragment": "View the task from the perspective of the stakeholder who has to adopt it, not just admire it.",
+              "rationale": "Keeps the output practical."
+            },
+            {
+              "trigger_type": "time_shift",
+              "prompt_fragment": "Ask what would still feel useful after the first excitement wears off.",
+              "rationale": "Filters shallow ideas."
+            }
+          ],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [
+              {
+                "source_domain": "adjacent product strategy",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "User pressure guides prioritization.",
+                  "Differentiation matters only when value is clear."
+                ],
+                "transfer_hypothesis": "Prioritize the idea that best resolves the strongest pressure signal.",
+                "analogy_type": "near",
+                "operational_mapping": "Use the top evidence cluster to define one clear concept promise."
+              },
+              {
+                "source_domain": "editorial workflow",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "Fragments become meaningful through curation.",
+                  "Strong structure is visible in the final narrative."
+                ],
+                "transfer_hypothesis": "Relationship mapping should determine what belongs in the final idea story.",
+                "analogy_type": "adjacent",
+                "operational_mapping": "Arrange evidence and hypotheses into one coherent concept rationale before polishing."
+              }
+            ],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Design an open-source agent framework that improves creative problem reframing instead of just producing more text. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Design an open-source agent framework that improves creative problem reframing instead of just producing more text.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "research_framing",
+            "breakthrough_move": "Use evidence relationships to decide where creative expansion should happen.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Reduced abstract drift and made the final concept easier to justify."
+          },
+          "scores": {
+            "diversity": 0.7227,
+            "non_cliche": 0.9496,
+            "usefulness": 1.0,
+            "novelty_proxy": 1.0
+          }
+        },
+        "no_trigger": {
+          "config": {
+            "use_triggers": false,
+            "use_analogies": true,
+            "use_memory": true
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Design an open-source agent framework that improves creative problem reframing instead of just producing more text.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [
+              {
+                "source_domain": "adjacent product strategy",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "User pressure guides prioritization.",
+                  "Differentiation matters only when value is clear."
+                ],
+                "transfer_hypothesis": "Prioritize the idea that best resolves the strongest pressure signal.",
+                "analogy_type": "near",
+                "operational_mapping": "Use the top evidence cluster to define one clear concept promise."
+              },
+              {
+                "source_domain": "editorial workflow",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "Fragments become meaningful through curation.",
+                  "Strong structure is visible in the final narrative."
+                ],
+                "transfer_hypothesis": "Relationship mapping should determine what belongs in the final idea story.",
+                "analogy_type": "adjacent",
+                "operational_mapping": "Arrange evidence and hypotheses into one coherent concept rationale before polishing."
+              }
+            ],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Design an open-source agent framework that improves creative problem reframing instead of just producing more text. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Design an open-source agent framework that improves creative problem reframing instead of just producing more text.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "research_framing",
+            "breakthrough_move": "Use evidence relationships to decide where creative expansion should happen.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Reduced abstract drift and made the final concept easier to justify."
+          },
+          "scores": {
+            "diversity": 0.7227,
+            "non_cliche": 0.9496,
+            "usefulness": 1.0,
+            "novelty_proxy": 1.0
+          }
+        },
+        "no_analogy": {
+          "config": {
+            "use_triggers": true,
+            "use_analogies": false,
+            "use_memory": true
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Design an open-source agent framework that improves creative problem reframing instead of just producing more text.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [
+            {
+              "trigger_type": "hidden_system",
+              "prompt_fragment": "Look for the larger workflow around the task, not just the visible output.",
+              "rationale": "Useful creativity often lives in system redesign, not just surface novelty."
+            },
+            {
+              "trigger_type": "boundary_shift",
+              "prompt_fragment": "View the task from the perspective of the stakeholder who has to adopt it, not just admire it.",
+              "rationale": "Keeps the output practical."
+            },
+            {
+              "trigger_type": "time_shift",
+              "prompt_fragment": "Ask what would still feel useful after the first excitement wears off.",
+              "rationale": "Filters shallow ideas."
+            }
+          ],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Design an open-source agent framework that improves creative problem reframing instead of just producing more text. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Design an open-source agent framework that improves creative problem reframing instead of just producing more text.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "research_framing",
+            "breakthrough_move": "Use evidence relationships to decide where creative expansion should happen.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Reduced abstract drift and made the final concept easier to justify."
+          },
+          "scores": {
+            "diversity": 0.7227,
+            "non_cliche": 0.9496,
+            "usefulness": 1.0,
+            "novelty_proxy": 0.79
+          }
+        },
+        "no_memory": {
+          "config": {
+            "use_triggers": true,
+            "use_analogies": true,
+            "use_memory": false
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Design an open-source agent framework that improves creative problem reframing instead of just producing more text.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [
+            {
+              "trigger_type": "hidden_system",
+              "prompt_fragment": "Look for the larger workflow around the task, not just the visible output.",
+              "rationale": "Useful creativity often lives in system redesign, not just surface novelty."
+            },
+            {
+              "trigger_type": "boundary_shift",
+              "prompt_fragment": "View the task from the perspective of the stakeholder who has to adopt it, not just admire it.",
+              "rationale": "Keeps the output practical."
+            },
+            {
+              "trigger_type": "time_shift",
+              "prompt_fragment": "Ask what would still feel useful after the first excitement wears off.",
+              "rationale": "Filters shallow ideas."
+            }
+          ],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [
+              {
+                "source_domain": "adjacent product strategy",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "User pressure guides prioritization.",
+                  "Differentiation matters only when value is clear."
+                ],
+                "transfer_hypothesis": "Prioritize the idea that best resolves the strongest pressure signal.",
+                "analogy_type": "near",
+                "operational_mapping": "Use the top evidence cluster to define one clear concept promise."
+              },
+              {
+                "source_domain": "editorial workflow",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "Fragments become meaningful through curation.",
+                  "Strong structure is visible in the final narrative."
+                ],
+                "transfer_hypothesis": "Relationship mapping should determine what belongs in the final idea story.",
+                "analogy_type": "adjacent",
+                "operational_mapping": "Arrange evidence and hypotheses into one coherent concept rationale before polishing."
+              }
+            ],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Design an open-source agent framework that improves creative problem reframing instead of just producing more text. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Design an open-source agent framework that improves creative problem reframing instead of just producing more text.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "research_framing",
+            "breakthrough_move": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Memory module disabled for ablation; no reflective consolidation was applied."
+          },
+          "scores": {
+            "diversity": 0.7227,
+            "non_cliche": 0.9496,
+            "usefulness": 1.0,
+            "novelty_proxy": 1.0
+          }
+        }
+      },
+      "direct_prompt": {
+        "output_text": "Direct response for task: Design an open-source agent framework that improves creative problem reframing instead of just producing more text. Propose a clear, useful direction first, then refine it with evaluation and iteration.",
+        "scores": {
+          "diversity": 1.0,
+          "non_cliche": 1.0,
+          "usefulness": 0.0
+        }
+      }
+    },
+    {
+      "task": {
+        "prompt": "Generate three unconventional but useful product directions for a note-taking app.",
+        "context": null,
+        "task_type": "ideation"
+      },
+      "variants": {
+        "full_eureka": {
+          "config": {
+            "use_triggers": true,
+            "use_analogies": true,
+            "use_memory": true
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Generate three unconventional but useful product directions for a note-taking app.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [
+            {
+              "trigger_type": "hidden_system",
+              "prompt_fragment": "Look for the larger workflow around the task, not just the visible output.",
+              "rationale": "Useful creativity often lives in system redesign, not just surface novelty."
+            },
+            {
+              "trigger_type": "boundary_shift",
+              "prompt_fragment": "View the task from the perspective of the stakeholder who has to adopt it, not just admire it.",
+              "rationale": "Keeps the output practical."
+            },
+            {
+              "trigger_type": "time_shift",
+              "prompt_fragment": "Ask what would still feel useful after the first excitement wears off.",
+              "rationale": "Filters shallow ideas."
+            }
+          ],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [
+              {
+                "source_domain": "adjacent product strategy",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "User pressure guides prioritization.",
+                  "Differentiation matters only when value is clear."
+                ],
+                "transfer_hypothesis": "Prioritize the idea that best resolves the strongest pressure signal.",
+                "analogy_type": "near",
+                "operational_mapping": "Use the top evidence cluster to define one clear concept promise."
+              },
+              {
+                "source_domain": "editorial workflow",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "Fragments become meaningful through curation.",
+                  "Strong structure is visible in the final narrative."
+                ],
+                "transfer_hypothesis": "Relationship mapping should determine what belongs in the final idea story.",
+                "analogy_type": "adjacent",
+                "operational_mapping": "Arrange evidence and hypotheses into one coherent concept rationale before polishing."
+              }
+            ],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Generate three unconventional but useful product directions for a note-taking app. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Generate three unconventional but useful product directions for a note-taking app.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "ideation",
+            "breakthrough_move": "Use evidence relationships to decide where creative expansion should happen.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Reduced abstract drift and made the final concept easier to justify."
+          },
+          "scores": {
+            "diversity": 0.7368,
+            "non_cliche": 0.9474,
+            "usefulness": 1.0,
+            "novelty_proxy": 1.0
+          }
+        },
+        "no_trigger": {
+          "config": {
+            "use_triggers": false,
+            "use_analogies": true,
+            "use_memory": true
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Generate three unconventional but useful product directions for a note-taking app.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [
+              {
+                "source_domain": "adjacent product strategy",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "User pressure guides prioritization.",
+                  "Differentiation matters only when value is clear."
+                ],
+                "transfer_hypothesis": "Prioritize the idea that best resolves the strongest pressure signal.",
+                "analogy_type": "near",
+                "operational_mapping": "Use the top evidence cluster to define one clear concept promise."
+              },
+              {
+                "source_domain": "editorial workflow",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "Fragments become meaningful through curation.",
+                  "Strong structure is visible in the final narrative."
+                ],
+                "transfer_hypothesis": "Relationship mapping should determine what belongs in the final idea story.",
+                "analogy_type": "adjacent",
+                "operational_mapping": "Arrange evidence and hypotheses into one coherent concept rationale before polishing."
+              }
+            ],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Generate three unconventional but useful product directions for a note-taking app. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Generate three unconventional but useful product directions for a note-taking app.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "ideation",
+            "breakthrough_move": "Use evidence relationships to decide where creative expansion should happen.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Reduced abstract drift and made the final concept easier to justify."
+          },
+          "scores": {
+            "diversity": 0.7368,
+            "non_cliche": 0.9474,
+            "usefulness": 1.0,
+            "novelty_proxy": 1.0
+          }
+        },
+        "no_analogy": {
+          "config": {
+            "use_triggers": true,
+            "use_analogies": false,
+            "use_memory": true
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Generate three unconventional but useful product directions for a note-taking app.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [
+            {
+              "trigger_type": "hidden_system",
+              "prompt_fragment": "Look for the larger workflow around the task, not just the visible output.",
+              "rationale": "Useful creativity often lives in system redesign, not just surface novelty."
+            },
+            {
+              "trigger_type": "boundary_shift",
+              "prompt_fragment": "View the task from the perspective of the stakeholder who has to adopt it, not just admire it.",
+              "rationale": "Keeps the output practical."
+            },
+            {
+              "trigger_type": "time_shift",
+              "prompt_fragment": "Ask what would still feel useful after the first excitement wears off.",
+              "rationale": "Filters shallow ideas."
+            }
+          ],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Generate three unconventional but useful product directions for a note-taking app. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Generate three unconventional but useful product directions for a note-taking app.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "ideation",
+            "breakthrough_move": "Use evidence relationships to decide where creative expansion should happen.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Reduced abstract drift and made the final concept easier to justify."
+          },
+          "scores": {
+            "diversity": 0.7368,
+            "non_cliche": 0.9474,
+            "usefulness": 1.0,
+            "novelty_proxy": 0.79
+          }
+        },
+        "no_memory": {
+          "config": {
+            "use_triggers": true,
+            "use_analogies": true,
+            "use_memory": false
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Generate three unconventional but useful product directions for a note-taking app.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [
+            {
+              "trigger_type": "hidden_system",
+              "prompt_fragment": "Look for the larger workflow around the task, not just the visible output.",
+              "rationale": "Useful creativity often lives in system redesign, not just surface novelty."
+            },
+            {
+              "trigger_type": "boundary_shift",
+              "prompt_fragment": "View the task from the perspective of the stakeholder who has to adopt it, not just admire it.",
+              "rationale": "Keeps the output practical."
+            },
+            {
+              "trigger_type": "time_shift",
+              "prompt_fragment": "Ask what would still feel useful after the first excitement wears off.",
+              "rationale": "Filters shallow ideas."
+            }
+          ],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [
+              {
+                "source_domain": "adjacent product strategy",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "User pressure guides prioritization.",
+                  "Differentiation matters only when value is clear."
+                ],
+                "transfer_hypothesis": "Prioritize the idea that best resolves the strongest pressure signal.",
+                "analogy_type": "near",
+                "operational_mapping": "Use the top evidence cluster to define one clear concept promise."
+              },
+              {
+                "source_domain": "editorial workflow",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "Fragments become meaningful through curation.",
+                  "Strong structure is visible in the final narrative."
+                ],
+                "transfer_hypothesis": "Relationship mapping should determine what belongs in the final idea story.",
+                "analogy_type": "adjacent",
+                "operational_mapping": "Arrange evidence and hypotheses into one coherent concept rationale before polishing."
+              }
+            ],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Generate three unconventional but useful product directions for a note-taking app. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Generate three unconventional but useful product directions for a note-taking app.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "ideation",
+            "breakthrough_move": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Memory module disabled for ablation; no reflective consolidation was applied."
+          },
+          "scores": {
+            "diversity": 0.7368,
+            "non_cliche": 0.9474,
+            "usefulness": 1.0,
+            "novelty_proxy": 1.0
+          }
+        }
+      },
+      "direct_prompt": {
+        "output_text": "Direct response for task: Generate three unconventional but useful product directions for a note-taking app. Propose a clear, useful direction first, then refine it with evaluation and iteration.",
+        "scores": {
+          "diversity": 0.8966,
+          "non_cliche": 0.9655,
+          "usefulness": 0.0
+        }
+      }
+    },
+    {
+      "task": {
+        "prompt": "Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings.",
+        "context": null,
+        "task_type": "problem_reframing"
+      },
+      "variants": {
+        "full_eureka": {
+          "config": {
+            "use_triggers": true,
+            "use_analogies": true,
+            "use_memory": true
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [
+            {
+              "trigger_type": "hidden_system",
+              "prompt_fragment": "Look for the larger workflow around the task, not just the visible output.",
+              "rationale": "Useful creativity often lives in system redesign, not just surface novelty."
+            },
+            {
+              "trigger_type": "boundary_shift",
+              "prompt_fragment": "View the task from the perspective of the stakeholder who has to adopt it, not just admire it.",
+              "rationale": "Keeps the output practical."
+            },
+            {
+              "trigger_type": "time_shift",
+              "prompt_fragment": "Ask what would still feel useful after the first excitement wears off.",
+              "rationale": "Filters shallow ideas."
+            }
+          ],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [
+              {
+                "source_domain": "adjacent product strategy",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "User pressure guides prioritization.",
+                  "Differentiation matters only when value is clear."
+                ],
+                "transfer_hypothesis": "Prioritize the idea that best resolves the strongest pressure signal.",
+                "analogy_type": "near",
+                "operational_mapping": "Use the top evidence cluster to define one clear concept promise."
+              },
+              {
+                "source_domain": "editorial workflow",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "Fragments become meaningful through curation.",
+                  "Strong structure is visible in the final narrative."
+                ],
+                "transfer_hypothesis": "Relationship mapping should determine what belongs in the final idea story.",
+                "analogy_type": "adjacent",
+                "operational_mapping": "Arrange evidence and hypotheses into one coherent concept rationale before polishing."
+              }
+            ],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "problem_reframing",
+            "breakthrough_move": "Use evidence relationships to decide where creative expansion should happen.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Reduced abstract drift and made the final concept easier to justify."
+          },
+          "scores": {
+            "diversity": 0.7333,
+            "non_cliche": 0.95,
+            "usefulness": 1.0,
+            "novelty_proxy": 1.0
+          }
+        },
+        "no_trigger": {
+          "config": {
+            "use_triggers": false,
+            "use_analogies": true,
+            "use_memory": true
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [
+              {
+                "source_domain": "adjacent product strategy",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "User pressure guides prioritization.",
+                  "Differentiation matters only when value is clear."
+                ],
+                "transfer_hypothesis": "Prioritize the idea that best resolves the strongest pressure signal.",
+                "analogy_type": "near",
+                "operational_mapping": "Use the top evidence cluster to define one clear concept promise."
+              },
+              {
+                "source_domain": "editorial workflow",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "Fragments become meaningful through curation.",
+                  "Strong structure is visible in the final narrative."
+                ],
+                "transfer_hypothesis": "Relationship mapping should determine what belongs in the final idea story.",
+                "analogy_type": "adjacent",
+                "operational_mapping": "Arrange evidence and hypotheses into one coherent concept rationale before polishing."
+              }
+            ],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "problem_reframing",
+            "breakthrough_move": "Use evidence relationships to decide where creative expansion should happen.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Reduced abstract drift and made the final concept easier to justify."
+          },
+          "scores": {
+            "diversity": 0.7333,
+            "non_cliche": 0.95,
+            "usefulness": 1.0,
+            "novelty_proxy": 1.0
+          }
+        },
+        "no_analogy": {
+          "config": {
+            "use_triggers": true,
+            "use_analogies": false,
+            "use_memory": true
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [
+            {
+              "trigger_type": "hidden_system",
+              "prompt_fragment": "Look for the larger workflow around the task, not just the visible output.",
+              "rationale": "Useful creativity often lives in system redesign, not just surface novelty."
+            },
+            {
+              "trigger_type": "boundary_shift",
+              "prompt_fragment": "View the task from the perspective of the stakeholder who has to adopt it, not just admire it.",
+              "rationale": "Keeps the output practical."
+            },
+            {
+              "trigger_type": "time_shift",
+              "prompt_fragment": "Ask what would still feel useful after the first excitement wears off.",
+              "rationale": "Filters shallow ideas."
+            }
+          ],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "problem_reframing",
+            "breakthrough_move": "Use evidence relationships to decide where creative expansion should happen.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Reduced abstract drift and made the final concept easier to justify."
+          },
+          "scores": {
+            "diversity": 0.7333,
+            "non_cliche": 0.95,
+            "usefulness": 1.0,
+            "novelty_proxy": 0.79
+          }
+        },
+        "no_memory": {
+          "config": {
+            "use_triggers": true,
+            "use_analogies": true,
+            "use_memory": false
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [
+            {
+              "trigger_type": "hidden_system",
+              "prompt_fragment": "Look for the larger workflow around the task, not just the visible output.",
+              "rationale": "Useful creativity often lives in system redesign, not just surface novelty."
+            },
+            {
+              "trigger_type": "boundary_shift",
+              "prompt_fragment": "View the task from the perspective of the stakeholder who has to adopt it, not just admire it.",
+              "rationale": "Keeps the output practical."
+            },
+            {
+              "trigger_type": "time_shift",
+              "prompt_fragment": "Ask what would still feel useful after the first excitement wears off.",
+              "rationale": "Filters shallow ideas."
+            }
+          ],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [
+              {
+                "source_domain": "adjacent product strategy",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "User pressure guides prioritization.",
+                  "Differentiation matters only when value is clear."
+                ],
+                "transfer_hypothesis": "Prioritize the idea that best resolves the strongest pressure signal.",
+                "analogy_type": "near",
+                "operational_mapping": "Use the top evidence cluster to define one clear concept promise."
+              },
+              {
+                "source_domain": "editorial workflow",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "Fragments become meaningful through curation.",
+                  "Strong structure is visible in the final narrative."
+                ],
+                "transfer_hypothesis": "Relationship mapping should determine what belongs in the final idea story.",
+                "analogy_type": "adjacent",
+                "operational_mapping": "Arrange evidence and hypotheses into one coherent concept rationale before polishing."
+              }
+            ],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "problem_reframing",
+            "breakthrough_move": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Memory module disabled for ablation; no reflective consolidation was applied."
+          },
+          "scores": {
+            "diversity": 0.7333,
+            "non_cliche": 0.95,
+            "usefulness": 1.0,
+            "novelty_proxy": 1.0
+          }
+        }
+      },
+      "direct_prompt": {
+        "output_text": "Direct response for task: Reframe a campus navigation app as a system for reducing uncertainty and social friction, not just finding buildings. Propose a clear, useful direction first, then refine it with evaluation and iteration.",
+        "scores": {
+          "diversity": 0.8857,
+          "non_cliche": 0.9429,
+          "usefulness": 0.0
+        }
+      }
+    },
+    {
+      "task": {
+        "prompt": "Invent a non-cliche storytelling concept for teaching high-school students about evolution.",
+        "context": null,
+        "task_type": "creative_construction"
+      },
+      "variants": {
+        "full_eureka": {
+          "config": {
+            "use_triggers": true,
+            "use_analogies": true,
+            "use_memory": true
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Invent a non-cliche storytelling concept for teaching high-school students about evolution.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [
+            {
+              "trigger_type": "hidden_system",
+              "prompt_fragment": "Look for the larger workflow around the task, not just the visible output.",
+              "rationale": "Useful creativity often lives in system redesign, not just surface novelty."
+            },
+            {
+              "trigger_type": "boundary_shift",
+              "prompt_fragment": "View the task from the perspective of the stakeholder who has to adopt it, not just admire it.",
+              "rationale": "Keeps the output practical."
+            },
+            {
+              "trigger_type": "time_shift",
+              "prompt_fragment": "Ask what would still feel useful after the first excitement wears off.",
+              "rationale": "Filters shallow ideas."
+            }
+          ],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [
+              {
+                "source_domain": "adjacent product strategy",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "User pressure guides prioritization.",
+                  "Differentiation matters only when value is clear."
+                ],
+                "transfer_hypothesis": "Prioritize the idea that best resolves the strongest pressure signal.",
+                "analogy_type": "near",
+                "operational_mapping": "Use the top evidence cluster to define one clear concept promise."
+              },
+              {
+                "source_domain": "editorial workflow",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "Fragments become meaningful through curation.",
+                  "Strong structure is visible in the final narrative."
+                ],
+                "transfer_hypothesis": "Relationship mapping should determine what belongs in the final idea story.",
+                "analogy_type": "adjacent",
+                "operational_mapping": "Arrange evidence and hypotheses into one coherent concept rationale before polishing."
+              }
+            ],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Invent a non-cliche storytelling concept for teaching high-school students about evolution. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Invent a non-cliche storytelling concept for teaching high-school students about evolution.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "creative_construction",
+            "breakthrough_move": "Use evidence relationships to decide where creative expansion should happen.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Reduced abstract drift and made the final concept easier to justify."
+          },
+          "scores": {
+            "diversity": 0.7391,
+            "non_cliche": 0.9478,
+            "usefulness": 1.0,
+            "novelty_proxy": 1.0
+          }
+        },
+        "no_trigger": {
+          "config": {
+            "use_triggers": false,
+            "use_analogies": true,
+            "use_memory": true
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Invent a non-cliche storytelling concept for teaching high-school students about evolution.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [
+              {
+                "source_domain": "adjacent product strategy",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "User pressure guides prioritization.",
+                  "Differentiation matters only when value is clear."
+                ],
+                "transfer_hypothesis": "Prioritize the idea that best resolves the strongest pressure signal.",
+                "analogy_type": "near",
+                "operational_mapping": "Use the top evidence cluster to define one clear concept promise."
+              },
+              {
+                "source_domain": "editorial workflow",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "Fragments become meaningful through curation.",
+                  "Strong structure is visible in the final narrative."
+                ],
+                "transfer_hypothesis": "Relationship mapping should determine what belongs in the final idea story.",
+                "analogy_type": "adjacent",
+                "operational_mapping": "Arrange evidence and hypotheses into one coherent concept rationale before polishing."
+              }
+            ],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Invent a non-cliche storytelling concept for teaching high-school students about evolution. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Invent a non-cliche storytelling concept for teaching high-school students about evolution.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "creative_construction",
+            "breakthrough_move": "Use evidence relationships to decide where creative expansion should happen.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Reduced abstract drift and made the final concept easier to justify."
+          },
+          "scores": {
+            "diversity": 0.7391,
+            "non_cliche": 0.9478,
+            "usefulness": 1.0,
+            "novelty_proxy": 1.0
+          }
+        },
+        "no_analogy": {
+          "config": {
+            "use_triggers": true,
+            "use_analogies": false,
+            "use_memory": true
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Invent a non-cliche storytelling concept for teaching high-school students about evolution.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [
+            {
+              "trigger_type": "hidden_system",
+              "prompt_fragment": "Look for the larger workflow around the task, not just the visible output.",
+              "rationale": "Useful creativity often lives in system redesign, not just surface novelty."
+            },
+            {
+              "trigger_type": "boundary_shift",
+              "prompt_fragment": "View the task from the perspective of the stakeholder who has to adopt it, not just admire it.",
+              "rationale": "Keeps the output practical."
+            },
+            {
+              "trigger_type": "time_shift",
+              "prompt_fragment": "Ask what would still feel useful after the first excitement wears off.",
+              "rationale": "Filters shallow ideas."
+            }
+          ],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Invent a non-cliche storytelling concept for teaching high-school students about evolution. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Invent a non-cliche storytelling concept for teaching high-school students about evolution.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "creative_construction",
+            "breakthrough_move": "Use evidence relationships to decide where creative expansion should happen.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Reduced abstract drift and made the final concept easier to justify."
+          },
+          "scores": {
+            "diversity": 0.7391,
+            "non_cliche": 0.9478,
+            "usefulness": 1.0,
+            "novelty_proxy": 0.79
+          }
+        },
+        "no_memory": {
+          "config": {
+            "use_triggers": true,
+            "use_analogies": true,
+            "use_memory": false
+          },
+          "frame_report": {
+            "frame_summary": "Offline analysis for: Invent a non-cliche storytelling concept for teaching high-school students about evolution.",
+            "fixation_signals": [
+              "The task is still broad and aspirational.",
+              "Success criteria are not fully pinned down."
+            ],
+            "missing_perspectives": [
+              "evidence quality",
+              "execution constraints",
+              "stakeholder adoption"
+            ],
+            "reframing_opportunities": [
+              "Ground ideation in collected evidence before expanding.",
+              "Separate information gathering from creative expansion.",
+              "Treat relationship mapping as a first-class creative operation."
+            ]
+          },
+          "triggers": [
+            {
+              "trigger_type": "hidden_system",
+              "prompt_fragment": "Look for the larger workflow around the task, not just the visible output.",
+              "rationale": "Useful creativity often lives in system redesign, not just surface novelty."
+            },
+            {
+              "trigger_type": "boundary_shift",
+              "prompt_fragment": "View the task from the perspective of the stakeholder who has to adopt it, not just admire it.",
+              "rationale": "Keeps the output practical."
+            },
+            {
+              "trigger_type": "time_shift",
+              "prompt_fragment": "Ask what would still feel useful after the first excitement wears off.",
+              "rationale": "Filters shallow ideas."
+            }
+          ],
+          "reframings": [
+            {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            {
+              "name": "evidence_led",
+              "changed_assumption": "The strongest creative leap should come from recombining evidence, not escaping it.",
+              "description": "Use the relationship graph to identify the most promising opportunity space."
+            },
+            {
+              "name": "testable_story",
+              "changed_assumption": "A concept is only good if it can be explained and tested quickly.",
+              "description": "Design an idea that feels distinctive but can still be validated with a lightweight prototype."
+            }
+          ],
+          "critiques": [
+            {
+              "candidate_id": "idea_1",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_2",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            },
+            {
+              "candidate_id": "idea_3",
+              "novelty": 3,
+              "usefulness": 5,
+              "coherence": 4,
+              "surprise": 3,
+              "transfer_depth": 3,
+              "false_insight_risk": 1,
+              "verdict": "keep",
+              "critique": "Offline grounded critique favors concepts that stay close to evidence and include a test path.",
+              "task_fit": 5,
+              "evidence_alignment": 5,
+              "feasibility": 4,
+              "differentiation": 4,
+              "clarity": 4,
+              "testability": 5,
+              "rejection_reasons": []
+            }
+          ],
+          "selected_candidate": {
+            "id": "idea_1",
+            "framing": {
+              "name": "friction_first",
+              "changed_assumption": "The best idea removes friction before it adds expressive novelty.",
+              "description": "Start from the biggest practical blockage and turn that into the concept anchor."
+            },
+            "analogies": [
+              {
+                "source_domain": "adjacent product strategy",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "User pressure guides prioritization.",
+                  "Differentiation matters only when value is clear."
+                ],
+                "transfer_hypothesis": "Prioritize the idea that best resolves the strongest pressure signal.",
+                "analogy_type": "near",
+                "operational_mapping": "Use the top evidence cluster to define one clear concept promise."
+              },
+              {
+                "source_domain": "editorial workflow",
+                "target_domain": "grounded creative workflow",
+                "shared_structure": [
+                  "Fragments become meaningful through curation.",
+                  "Strong structure is visible in the final narrative."
+                ],
+                "transfer_hypothesis": "Relationship mapping should determine what belongs in the final idea story.",
+                "analogy_type": "adjacent",
+                "operational_mapping": "Arrange evidence and hypotheses into one coherent concept rationale before polishing."
+              }
+            ],
+            "proposal": "Evidence-Led Concept: A practical but distinctive concept synthesized from the strongest evidence relationship. Target user: the most directly affected stakeholder Problem: Invent a non-cliche storytelling concept for teaching high-school students about evolution. Core mechanism: Connect the primary user need to the strongest execution constraint and resolve both in one concept. Novel relationship: Linking user friction relief with lower execution complexity creates a more credible creative direction. Execution path: Translate the core evidence tension into one concept statement. -> Prototype the minimum expression of that concept. -> Test whether stakeholders understand and value it quickly. Validation: Run a quick comparison against a conventional baseline | Check whether users can explain the value proposition in one sentence",
+            "plan": {
+              "title": "Evidence-Led Concept",
+              "summary": "A practical but distinctive concept synthesized from the strongest evidence relationship.",
+              "target_user": "the most directly affected stakeholder",
+              "problem_statement": "Invent a non-cliche storytelling concept for teaching high-school students about evolution.",
+              "core_mechanism": "Connect the primary user need to the strongest execution constraint and resolve both in one concept.",
+              "evidence_refs": [
+                "ev_1",
+                "ev_2",
+                "ev_3"
+              ],
+              "assumptions": [
+                "Users value clarity over spectacle",
+                "A lightweight prototype can test the value quickly"
+              ],
+              "novel_relationship": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+              "execution_path": [
+                "Translate the core evidence tension into one concept statement.",
+                "Prototype the minimum expression of that concept.",
+                "Test whether stakeholders understand and value it quickly."
+              ],
+              "risks": [
+                "Evidence may still miss market nuance",
+                "Prototype could oversimplify the final experience"
+              ],
+              "validation_plan": [
+                "Run a quick comparison against a conventional baseline",
+                "Check whether users can explain the value proposition in one sentence"
+              ]
+            }
+          },
+          "memory_record": {
+            "task_type": "creative_construction",
+            "breakthrough_move": "Linking user friction relief with lower execution complexity creates a more credible creative direction.",
+            "trigger_family": "hidden_system",
+            "observed_effect": "Memory module disabled for ablation; no reflective consolidation was applied."
+          },
+          "scores": {
+            "diversity": 0.7391,
+            "non_cliche": 0.9478,
+            "usefulness": 1.0,
+            "novelty_proxy": 1.0
+          }
+        }
+      },
+      "direct_prompt": {
+        "output_text": "Direct response for task: Invent a non-cliche storytelling concept for teaching high-school students about evolution. Propose a clear, useful direction first, then refine it with evaluation and iteration.",
+        "scores": {
+          "diversity": 0.9333,
+          "non_cliche": 0.9667,
+          "usefulness": 0.0
+        }
+      }
+    }
+  ]
+}

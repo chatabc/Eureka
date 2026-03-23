@@ -1,0 +1,16 @@
+﻿Return JSON only.
+Schema:
+{
+  "title": "string",
+  "summary": "string",
+  "target_user": "string",
+  "problem_statement": "string",
+  "core_mechanism": "string",
+  "evidence_refs": ["string"],
+  "assumptions": ["string"],
+  "novel_relationship": "string",
+  "execution_path": ["string"],
+  "risks": ["string"],
+  "validation_plan": ["string"]
+}
+Synthesize one grounded creative candidate. Stay close to the task, use evidence, and make the execution path explicit.

@@ -1,0 +1,14 @@
+﻿Return JSON only.
+Schema:
+{
+  "focus_areas": ["string"],
+  "research_questions": [
+    {
+      "question": "string",
+      "rationale": "string",
+      "source_type": "string",
+      "priority": "high|medium|low"
+    }
+  ]
+}
+Create a research plan that makes later ideation more grounded and more useful.

@@ -1,0 +1,13 @@
+﻿Return JSON only.
+Schema:
+{
+  "objective": "string",
+  "target_user": "string",
+  "constraints": ["string"],
+  "deliverable": "string",
+  "exploration_mode": "grounded|balanced|exploratory",
+  "success_criteria": ["string"],
+  "missing_information": ["string"],
+  "assumptions_to_test": ["string"]
+}
+Clarify the task into a grounded brief. Prioritize user value, constraints, and what information is still missing.

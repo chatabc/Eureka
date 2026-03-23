@@ -1,0 +1,12 @@
+Return JSON only.
+Schema:
+{
+  "triggers": [
+    {
+      "trigger_type": "scale_shift|time_shift|boundary_shift|extreme_case|hidden_system",
+      "prompt_fragment": "string",
+      "rationale": "string"
+    }
+  ]
+}
+Produce 3 concise perturbations that force the current framing to expand.

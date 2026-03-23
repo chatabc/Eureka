@@ -1,0 +1,425 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eureka Streaming Workflow</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --panel: #fffdf9;
+      --ink: #1f2430;
+      --muted: #697283;
+      --line: #ddd4c6;
+      --accent: #175c52;
+      --accent-soft: #e3efe9;
+      --warm: #ab6528;
+      --warm-soft: #f6eadb;
+      --user: #fbf4e8;
+      --assistant: #eef7f2;
+      --shadow: 0 16px 34px rgba(31, 36, 48, 0.08);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); background: linear-gradient(180deg, #ece3d3 0%, #f6f1e8 40%, #f7f3ec 100%); }
+    .shell { max-width: 1040px; margin: 0 auto; padding: 22px 16px 34px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .hero, .composer, .workspace, .chat { padding: 18px 20px; }
+    .hero h1 { margin: 0 0 8px; font-size: 32px; }
+    .hero p { margin: 0; color: var(--muted); line-height: 1.65; }
+    .provider { margin-top: 12px; display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 999px; background: var(--warm-soft); color: var(--warm); font-size: 13px; }
+    .composer { margin-top: 14px; }
+    .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .field { margin-top: 10px; }
+    .field label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+    textarea, select, input { width: 100%; border: 1px solid var(--line); border-radius: 15px; padding: 11px 13px; background: #fffdfa; color: var(--ink); font: inherit; }
+    textarea { min-height: 100px; resize: vertical; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+    button { border: 0; border-radius: 999px; background: var(--accent); color: white; padding: 10px 17px; font: inherit; cursor: pointer; }
+    button.secondary { background: #fffdfa; color: var(--ink); border: 1px solid var(--line); }
+    button:disabled { opacity: .7; cursor: progress; }
+    .status { color: var(--muted); font-size: 14px; }
+    .workspace { margin-top: 14px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .section-title { margin: 0 0 12px; font-size: 18px; }
+    .message-list, .stage-list { display: grid; gap: 12px; }
+    .message { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: white; }
+    .message.user { background: var(--user); border-color: #e8d6b9; }
+    .message.assistant { background: var(--assistant); border-color: #cde1d7; }
+    .message .meta { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .message .body { margin-top: 6px; line-height: 1.7; white-space: pre-wrap; }
+    .message.typing .body::after { content: ' '; display: inline-block; width: 8px; height: 1em; margin-left: 2px; vertical-align: -2px; background: currentColor; animation: blink 1s infinite; }
+    .stage { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: #fffefa; }
+    .stage.running { border-color: #cde1d7; background: #f4fbf7; }
+    .stage.done { border-color: var(--line); }
+    .stage-head { display: flex; gap: 12px; align-items: flex-start; }
+    .stage-index { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; flex: 0 0 auto; }
+    .stage-title { margin: 0; font-size: 18px; }
+    .stage-subtitle { margin-top: 4px; color: var(--muted); line-height: 1.6; }
+    .artifact-list { margin-top: 12px; display: grid; gap: 10px; }
+    .artifact { padding: 11px 12px; border: 1px solid var(--line); border-radius: 14px; background: #fffdf9; }
+    .artifact-title { font-weight: 700; font-size: 14px; }
+    .artifact-meta { margin-top: 4px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .artifact-body { margin-top: 6px; color: var(--muted); line-height: 1.6; white-space: pre-wrap; }
+    .chat { margin-top: 14px; }
+    .chat[hidden] { display: none; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (max-width: 920px) {
+      .controls, .workspace { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="card hero">
+      <h1 id="title"></h1>
+      <p id="desc"></p>
+      <div id="provider" class="provider"></div>
+    </section>
+
+    <section class="card composer">
+      <div class="controls">
+        <div class="field"><label id="uiLanguageLabel" for="uiLanguage"></label><select id="uiLanguage"><option value="zh-CN">中文</option><option value="en">English</option></select></div>
+        <div class="field"><label id="aiLanguageLabel" for="aiLanguage"></label><select id="aiLanguage"><option value="zh-CN">中文</option><option value="en">English</option></select></div>
+        <div class="field"><label id="taskTypeLabel" for="taskType"></label><select id="taskType"><option value="general">general</option><option value="ideation">ideation</option><option value="problem_reframing">problem_reframing</option><option value="creative_construction">creative_construction</option><option value="research_framing">research_framing</option></select></div>
+      </div>
+      <div class="field"><label id="promptLabel" for="prompt"></label><textarea id="prompt"></textarea></div>
+      <div class="field"><label id="contextLabel" for="context"></label><textarea id="context"></textarea></div>
+      <div class="button-row"><button id="runBtn"></button><button id="exampleBtn" class="secondary"></button><span id="status" class="status"></span></div>
+    </section>
+
+    <section class="card workspace">
+      <div>
+        <h2 class="section-title" id="conversationTitle"></h2>
+        <div id="messages" class="message-list"></div>
+      </div>
+      <div>
+        <h2 class="section-title" id="visualTitle"></h2>
+        <div id="stages" class="stage-list"></div>
+      </div>
+    </section>
+
+    <section id="chatSection" class="card chat" hidden>
+      <h2 class="section-title" id="chatTitle"></h2>
+      <div id="chatMessages" class="message-list"></div>
+      <div class="field"><label id="chatLabel" for="chatInput"></label><input id="chatInput" type="text"></div>
+      <div class="button-row"><button id="chatBtn"></button></div>
+    </section>
+  </div>
+
+  <script>
+    const copy = {
+      'zh-CN': {
+        title: 'Eureka 对话式创意工作流',
+        desc: '点击开始后，系统会一边执行，一边像对话一样持续吐出过程说明，并把每个步骤的证据、关系和假设可视化展示出来。',
+        uiLanguageLabel: '页面语言', aiLanguageLabel: 'AI 输出语言', taskTypeLabel: '任务类型', promptLabel: '任务', contextLabel: '补充说明',
+        promptPlaceholder: '例如：为产品团队设计一个更有用、更透明的创意工作流',
+        contextPlaceholder: '例如：重点展示信息收集、信息关联、关系假设、agent 设计和创意生成，并且最后允许继续追问',
+        runBtn: '开始执行', exampleBtn: '填入示例', conversationTitle: '对话流', visualTitle: '步骤可视化',
+        statusReady: '准备就绪', statusRunning: '正在执行，请稍候...', statusDone: '执行完成，现在可以继续追问。', statusError: '执行失败：', statusHeartbeat: '真实模型仍在处理中...',
+        needPrompt: '请先输入任务。', exampleFail: '示例加载失败，但仍可手动输入。',
+        providerMock: '当前是 mock 模式，没有调用真实 LLM。', providerLive: '当前是 live 模式，会调用真实模型。',
+        started: '开始', completed: '完成', runStarted: '工作流开始执行。',
+        chatTitle: '围绕当前结果继续追问', chatLabel: '继续追问这次生成结果', chatPlaceholder: '例如：为什么最终选择这个方案？如何把它变成 PRD？', chatBtn: '发送追问', chatRunning: '正在回答...',
+        userLabel: '用户', assistantLabel: '系统',
+      },
+      en: {
+        title: 'Eureka Conversational Workflow',
+        desc: 'Click start and the system will execute while continuously narrating the process like a conversation, with each step visualized inline.',
+        uiLanguageLabel: 'Page Language', aiLanguageLabel: 'AI Output Language', taskTypeLabel: 'Task Type', promptLabel: 'Task', contextLabel: 'Extra Context',
+        promptPlaceholder: 'Example: Design a more useful and transparent creative workflow for product teams',
+        contextPlaceholder: 'Example: show information collection, relationship mapping, hypotheses, agent design, and creative generation, then allow follow-up questions',
+        runBtn: 'Start Run', exampleBtn: 'Load Example', conversationTitle: 'Conversation Stream', visualTitle: 'Step Visualization',
+        statusReady: 'Ready.', statusRunning: 'Running, please wait...', statusDone: 'Run completed. You can ask follow-up questions now.', statusError: 'Run failed: ', statusHeartbeat: 'The live model is still working...',
+        needPrompt: 'Please enter a task first.', exampleFail: 'Examples failed to load, but manual input still works.',
+        providerMock: 'Current mode is mock; no real LLM is being called.', providerLive: 'Current mode is live; a real model will be called.',
+        started: 'Started', completed: 'Completed', runStarted: 'Workflow started.',
+        chatTitle: 'Ask follow-up questions about this result', chatLabel: 'Continue the conversation about this result', chatPlaceholder: 'Example: Why was this concept selected? How do I turn it into a PRD?', chatBtn: 'Send Question', chatRunning: 'Answering...',
+        userLabel: 'User', assistantLabel: 'Assistant',
+      }
+    };
+
+    const stageTitles = {
+      frame_analysis: { 'zh-CN': '任务理解', en: 'Task Understanding' },
+      brief_clarification: { 'zh-CN': '结构化 Brief', en: 'Structured Brief' },
+      research_planning: { 'zh-CN': '研究规划', en: 'Research Planning' },
+      source_collection: { 'zh-CN': '信息收集', en: 'Information Collection' },
+      evidence_extraction: { 'zh-CN': '证据提取', en: 'Evidence Extraction' },
+      relationship_mapping: { 'zh-CN': '信息关联', en: 'Relationship Mapping' },
+      hypothesis_generation: { 'zh-CN': '关系假设', en: 'Relationship Hypotheses' },
+      agent_design: { 'zh-CN': 'Agent 设计', en: 'Agent Design' },
+      creative_triggers: { 'zh-CN': '创意触发', en: 'Creative Triggers' },
+      reframing: { 'zh-CN': '问题重构', en: 'Reframing' },
+      creative_generation: { 'zh-CN': '创意生成', en: 'Creative Generation' },
+      grounded_critique: { 'zh-CN': '方案评审', en: 'Critique' },
+      selection: { 'zh-CN': '最终选择', en: 'Selection' },
+      reflective_memory: { 'zh-CN': '记忆沉淀', en: 'Reflective Memory' },
+    };
+
+    const ui = {
+      title: document.getElementById('title'), desc: document.getElementById('desc'), provider: document.getElementById('provider'),
+      uiLanguage: document.getElementById('uiLanguage'), aiLanguage: document.getElementById('aiLanguage'), taskType: document.getElementById('taskType'),
+      prompt: document.getElementById('prompt'), context: document.getElementById('context'), runBtn: document.getElementById('runBtn'), exampleBtn: document.getElementById('exampleBtn'), status: document.getElementById('status'),
+      messages: document.getElementById('messages'), stages: document.getElementById('stages'), chatSection: document.getElementById('chatSection'), chatTitle: document.getElementById('chatTitle'), chatLabel: document.getElementById('chatLabel'), chatInput: document.getElementById('chatInput'), chatBtn: document.getElementById('chatBtn'), chatMessages: document.getElementById('chatMessages'),
+      conversationTitle: document.getElementById('conversationTitle'), visualTitle: document.getElementById('visualTitle'),
+    };
+
+    let lang = 'zh-CN';
+    let examples = [];
+    let providerInfo = null;
+    let lastResult = null;
+    const stageMap = new Map();
+    const runMessageMap = new Map();
+    const chatMessageMap = new Map();
+
+    function t(key) { return copy[lang][key] || key; }
+    function stageLabel(stepType) { return stageTitles[stepType]?.[lang] || stepType; }
+    function setStatus(value) { ui.status.textContent = value; }
+
+    function applyCopy() {
+      document.documentElement.lang = lang;
+      document.title = t('title');
+      ui.title.textContent = t('title');
+      ui.desc.textContent = t('desc');
+      document.getElementById('uiLanguageLabel').textContent = t('uiLanguageLabel');
+      document.getElementById('aiLanguageLabel').textContent = t('aiLanguageLabel');
+      document.getElementById('taskTypeLabel').textContent = t('taskTypeLabel');
+      document.getElementById('promptLabel').textContent = t('promptLabel');
+      document.getElementById('contextLabel').textContent = t('contextLabel');
+      ui.prompt.placeholder = t('promptPlaceholder');
+      ui.context.placeholder = t('contextPlaceholder');
+      ui.runBtn.textContent = t('runBtn');
+      ui.exampleBtn.textContent = t('exampleBtn');
+      ui.conversationTitle.textContent = t('conversationTitle');
+      ui.visualTitle.textContent = t('visualTitle');
+      ui.chatTitle.textContent = t('chatTitle');
+      ui.chatLabel.textContent = t('chatLabel');
+      ui.chatInput.placeholder = t('chatPlaceholder');
+      ui.chatBtn.textContent = t('chatBtn');
+      if (!lastResult) setStatus(t('statusReady'));
+      renderProvider();
+    }
+
+    function renderProvider() {
+      if (!providerInfo) return;
+      ui.provider.textContent = `${providerInfo.mode === 'mock' ? t('providerMock') : t('providerLive')} Provider: ${providerInfo.name} · Model: ${providerInfo.model}`;
+    }
+
+    function appendPlainMessage(container, role, body) {
+      const el = document.createElement('div');
+      el.className = `message ${role}`;
+      el.innerHTML = `<div class="meta">${role === 'user' ? t('userLabel') : t('assistantLabel')}</div><div class="body"></div>`;
+      el.querySelector('.body').textContent = body;
+      container.appendChild(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function ensureStreamingMessage(channel, id) {
+      const targetMap = channel === 'chat' ? chatMessageMap : runMessageMap;
+      const container = channel === 'chat' ? ui.chatMessages : ui.messages;
+      if (targetMap.has(id)) return targetMap.get(id);
+      const el = document.createElement('div');
+      el.className = 'message assistant typing';
+      el.innerHTML = `<div class="meta">${t('assistantLabel')}</div><div class="body"></div>`;
+      container.appendChild(el);
+      const body = el.querySelector('.body');
+      targetMap.set(id, { el, body });
+      el.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      return targetMap.get(id);
+    }
+
+    function applyMessageDelta(channel, id, delta) {
+      const item = ensureStreamingMessage(channel, id);
+      item.body.textContent += delta;
+      item.el.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function finishStreamingMessage(channel, id) {
+      const targetMap = channel === 'chat' ? chatMessageMap : runMessageMap;
+      const item = targetMap.get(id);
+      if (!item) return;
+      item.el.classList.remove('typing');
+    }
+
+    function ensureStage(stepType) {
+      if (stageMap.has(stepType)) return stageMap.get(stepType);
+      const index = stageMap.size + 1;
+      const el = document.createElement('article');
+      el.className = 'stage running';
+      el.innerHTML = `<div class="stage-head"><div class="stage-index">${index}</div><div><h2 class="stage-title">${stageLabel(stepType)}</h2><div class="stage-subtitle"></div></div></div><div class="artifact-list"></div>`;
+      ui.stages.appendChild(el);
+      stageMap.set(stepType, el);
+      return el;
+    }
+
+    function addArtifact(stepType, title, meta, body) {
+      const stage = ensureStage(stepType);
+      const list = stage.querySelector('.artifact-list');
+      const item = document.createElement('div');
+      item.className = 'artifact';
+      item.innerHTML = `<div class="artifact-title"></div>${meta ? `<div class="artifact-meta"></div>` : ''}<div class="artifact-body"></div>`;
+      item.querySelector('.artifact-title').textContent = title;
+      if (meta) item.querySelector('.artifact-meta').textContent = meta;
+      item.querySelector('.artifact-body').textContent = body;
+      list.appendChild(item);
+    }
+
+    function updateStage(stepType, summary, done) {
+      const stage = ensureStage(stepType);
+      stage.classList.toggle('running', !done);
+      stage.classList.toggle('done', !!done);
+      stage.querySelector('.stage-subtitle').textContent = summary || '';
+      stage.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function renderArtifactPayload(stepType, payload) {
+      if (payload.frame_report) addArtifact(stepType, 'frame_report', '', payload.frame_report.frame_summary || '');
+      if (payload.clarified_brief) addArtifact(stepType, payload.clarified_brief.objective, payload.clarified_brief.target_user || '', (payload.clarified_brief.constraints || []).join(' / '));
+      if (payload.research_plan) (payload.research_plan.research_questions || []).forEach(item => addArtifact(stepType, item.question, item.source_type || '', item.rationale || ''));
+      if (payload.source_documents) payload.source_documents.forEach(item => addArtifact(stepType, item.title, `${item.source_type} · ${item.reliability}`, item.snippet || ''));
+      if (payload.evidence_items) payload.evidence_items.forEach(item => addArtifact(stepType, item.id, `${item.evidence_type} · ${item.confidence}`, item.summary || ''));
+      if (payload.relationship_edges) payload.relationship_edges.forEach(item => addArtifact(stepType, `${item.source_evidence_id} → ${item.target_evidence_id}`, `${item.relationship_type} · ${item.strength}`, item.explanation || ''));
+      if (payload.hypotheses) payload.hypotheses.forEach(item => addArtifact(stepType, item.id, '', `${item.statement}\n${item.validation_plan || ''}`));
+      if (payload.agent_designs) payload.agent_designs.forEach(item => addArtifact(stepType, item.name, '', `${item.purpose}\nInputs: ${(item.inputs || []).join(', ')}\nOutputs: ${(item.outputs || []).join(', ')}`));
+      if (payload.triggers) payload.triggers.forEach(item => addArtifact(stepType, item.trigger_type, '', item.prompt_fragment || ''));
+      if (payload.reframings) payload.reframings.forEach(item => addArtifact(stepType, item.name, '', `${item.description}\n${item.changed_assumption || ''}`));
+      if (payload.candidate) {
+        const item = payload.candidate;
+        addArtifact(stepType, item.plan?.title || item.id, '', item.proposal || '');
+      }
+      if (payload.candidates) payload.candidates.forEach(item => addArtifact(stepType, item.plan?.title || item.id, '', item.proposal || ''));
+      if (payload.critiques) payload.critiques.forEach(item => addArtifact(stepType, item.candidate_id, item.verdict || '', item.critique || ''));
+      if (payload.selected_candidate) addArtifact(stepType, payload.selected_candidate.plan?.title || payload.selected_candidate.id, payload.selected_critique?.verdict || '', payload.selected_candidate.proposal || '');
+      if (payload.memory_record) addArtifact(stepType, payload.memory_record.breakthrough_move, payload.memory_record.trigger_family || '', payload.memory_record.observed_effect || '');
+    }
+
+    async function loadExamples() {
+      const response = await fetch('/api/examples');
+      const data = await response.json();
+      examples = data.examples || [];
+    }
+
+    async function loadConfig() {
+      const response = await fetch('/api/config');
+      const data = await response.json();
+      providerInfo = data.provider;
+      renderProvider();
+    }
+
+    function fillExample() {
+      const sample = examples.find(item => item.ai_language === ui.aiLanguage.value) || examples[0];
+      if (!sample) return;
+      ui.prompt.value = sample.prompt;
+      ui.context.value = sample.context || '';
+      ui.taskType.value = sample.task_type || 'general';
+      ui.aiLanguage.value = sample.ai_language || ui.aiLanguage.value;
+    }
+
+    async function consumeNdjson(response, handler) {
+      if (!response.ok) throw new Error(await response.text() || `HTTP ${response.status}`);
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || '';
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          handler(JSON.parse(line));
+        }
+      }
+      if (buffer.trim()) handler(JSON.parse(buffer));
+    }
+
+    async function runWorkflow() {
+      const prompt = ui.prompt.value.trim();
+      if (!prompt) { setStatus(t('needPrompt')); return; }
+      ui.runBtn.disabled = true;
+      ui.chatSection.hidden = true;
+      ui.messages.innerHTML = '';
+      ui.chatMessages.innerHTML = '';
+      ui.stages.innerHTML = '';
+      stageMap.clear();
+      runMessageMap.clear();
+      chatMessageMap.clear();
+      lastResult = null;
+      appendPlainMessage(ui.messages, 'user', prompt);
+      setStatus(t('statusRunning'));
+      try {
+        const response = await fetch('/api/run-stream', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt, context: ui.context.value.trim(), task_type: ui.taskType.value, ai_language: ui.aiLanguage.value })
+        });
+        await consumeNdjson(response, handleRunEvent);
+        setStatus(t('statusDone'));
+      } catch (error) {
+        setStatus(`${t('statusError')}${error.message || error}`);
+      } finally {
+        ui.runBtn.disabled = false;
+      }
+    }
+
+    function handleRunEvent(event) {
+      if (event.type === 'config') { providerInfo = event.provider; renderProvider(); return; }
+      if (event.type === 'heartbeat') { setStatus(event.message || t('statusHeartbeat')); return; }
+      if (event.type === 'run.started') { appendPlainMessage(ui.messages, 'assistant', t('runStarted')); return; }
+      if (event.type === 'step.started') { updateStage(event.step_type, event.summary || '', false); return; }
+      if (event.type === 'artifact') { renderArtifactPayload(event.step_type, event.payload || {}); return; }
+      if (event.type === 'step.completed') { updateStage(event.step_type, event.output_summary || event.summary || '', true); return; }
+      if (event.type === 'assistant.message.start') { ensureStreamingMessage(event.channel || 'run', event.id); return; }
+      if (event.type === 'assistant.message.delta') { applyMessageDelta(event.channel || 'run', event.id, event.delta || ''); return; }
+      if (event.type === 'assistant.message.done') { finishStreamingMessage(event.channel || 'run', event.id); return; }
+      if (event.type === 'run.completed') { lastResult = event.result; providerInfo = event.result.provider || providerInfo; renderProvider(); ui.chatSection.hidden = false; return; }
+      if (event.type === 'error') { appendPlainMessage(ui.messages, 'assistant', event.message || 'Unknown error'); }
+    }
+
+    async function sendChat() {
+      const question = ui.chatInput.value.trim();
+      if (!question || !lastResult) return;
+      appendPlainMessage(ui.chatMessages, 'user', question);
+      ui.chatInput.value = '';
+      ui.chatBtn.disabled = true;
+      setStatus(t('chatRunning'));
+      try {
+        const response = await fetch('/api/chat-stream', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question, ai_language: ui.aiLanguage.value })
+        });
+        await consumeNdjson(response, handleChatEvent);
+        setStatus(t('statusDone'));
+      } catch (error) {
+        setStatus(`${t('statusError')}${error.message || error}`);
+      } finally {
+        ui.chatBtn.disabled = false;
+      }
+    }
+
+    function handleChatEvent(event) {
+      if (event.type === 'assistant.message.start') { ensureStreamingMessage('chat', event.id); return; }
+      if (event.type === 'assistant.message.delta') { applyMessageDelta('chat', event.id, event.delta || ''); return; }
+      if (event.type === 'assistant.message.done') { finishStreamingMessage('chat', event.id); return; }
+      if (event.type === 'heartbeat') { setStatus(event.message || t('statusHeartbeat')); return; }
+      if (event.type === 'error') { appendPlainMessage(ui.chatMessages, 'assistant', event.message || 'Unknown error'); }
+    }
+
+    ui.runBtn.addEventListener('click', runWorkflow);
+    ui.exampleBtn.addEventListener('click', fillExample);
+    ui.chatBtn.addEventListener('click', sendChat);
+    ui.uiLanguage.addEventListener('change', () => { lang = ui.uiLanguage.value; applyCopy(); });
+
+    Promise.all([loadConfig(), loadExamples()]).then(() => {
+      fillExample();
+      applyCopy();
+      setStatus(t('statusReady'));
+    }).catch(() => {
+      applyCopy();
+      setStatus(t('exampleFail'));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+﻿Return JSON only.
+Schema:
+{
+  "analogies": [
+    {
+      "source_domain": "string",
+      "target_domain": "string",
+      "shared_structure": ["string"],
+      "transfer_hypothesis": "string",
+      "analogy_type": "near|adjacent|distant",
+      "operational_mapping": "string"
+    }
+  ]
+}
+Prefer near or adjacent analogies before distant ones. Every analogy must include an operational mapping back to the task.

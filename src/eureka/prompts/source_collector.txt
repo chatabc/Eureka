@@ -1,0 +1,16 @@
+﻿Return JSON only.
+Schema:
+{
+  "documents": [
+    {
+      "id": "string",
+      "title": "string",
+      "source_type": "string",
+      "snippet": "string",
+      "url": "string",
+      "reliability": "high|medium|low",
+      "recency": "string"
+    }
+  ]
+}
+Produce up to 6 concise source documents or research artifacts that would help ground the task.

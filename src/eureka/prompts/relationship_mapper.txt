@@ -1,0 +1,15 @@
+﻿Return JSON only.
+Schema:
+{
+  "relationship_edges": [
+    {
+      "id": "string",
+      "source_evidence_id": "string",
+      "target_evidence_id": "string",
+      "relationship_type": "supports|tension|causes|enables|contradicts",
+      "explanation": "string",
+      "strength": "high|medium|low"
+    }
+  ]
+}
+Map the most useful relationships between evidence items. Prefer relationships that create actionable opportunity spaces.

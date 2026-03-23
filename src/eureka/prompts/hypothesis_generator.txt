@@ -1,0 +1,15 @@
+﻿Return JSON only.
+Schema:
+{
+  "hypotheses": [
+    {
+      "id": "string",
+      "statement": "string",
+      "rationale": "string",
+      "evidence_ids": ["string"],
+      "opportunity": "string",
+      "validation_plan": "string"
+    }
+  ]
+}
+Generate grounded relationship hypotheses from the evidence graph. Each hypothesis should be testable and tied to evidence.

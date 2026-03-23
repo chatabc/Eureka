@@ -1,0 +1,9 @@
+Return JSON only.
+Schema:
+{
+  "task_type": "string",
+  "breakthrough_move": "string",
+  "trigger_family": "string",
+  "observed_effect": "string"
+}
+Summarize the breakthrough move that was most responsible for the strongest candidate.

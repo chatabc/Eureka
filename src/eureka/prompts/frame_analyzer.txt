@@ -1,0 +1,9 @@
+Return JSON only.
+Schema:
+{
+  "frame_summary": "string",
+  "fixation_signals": ["string"],
+  "missing_perspectives": ["string"],
+  "reframing_opportunities": ["string"]
+}
+Analyze the task's current framing. Identify fixation, missing perspectives, and reframing opportunities.
