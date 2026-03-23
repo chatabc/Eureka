@@ -91,6 +91,22 @@ python run_eureka.py --serve-app --provider dashscope --host 127.0.0.1 --port 80
 
 Then open `http://127.0.0.1:8010`.
 
+## Screenshots
+
+### Main workspace
+
+The app supports independent page-language and AI-output-language switching, while keeping the workflow transparent and step-based.
+
+![Eureka workspace in Chinese](docs/images/1.png)
+
+![Eureka workspace in English](docs/images/2.png)
+
+### Follow-up chat
+
+After the workflow completes, you can continue asking about the selected concept, for example why it won or how to turn it into a PRD.
+
+![Eureka follow-up chat](docs/images/image.png)
+
 ## Workflow Architecture
 
 The core engine lives in [src/eureka/engine.py](src/eureka/engine.py). The current workflow is organized into these modules:
